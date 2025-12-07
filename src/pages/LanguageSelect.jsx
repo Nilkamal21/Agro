@@ -7,10 +7,10 @@ import logo from "../assets/leaflogo.png";
 import namasteImg from "../assets/img4-removebg-preview.png";
 
 const LANGUAGES = [
-  { code: "en", flag: "🇺🇸", name: "English", native: "English" },
-  { code: "hi", flag: "🇮🇳", name: "Hindi", native: "हिंदी" },
-  { code: "bn", flag: "🇮🇳", name: "Bengali", native: "বাংলা" },
-  { code: "pa", flag: "🇮🇳", name: "Punjabi", native: "ਪੰਜਾਬੀ" },
+  { code: "en", name: "English", native: "English" },
+  { code: "hi", name: "Hindi", native: "हिंदी" },
+  { code: "bn", name: "Bengali", native: "বাংলা" },
+  { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ" },
 ];
 
 export default function LanguageSelect() {

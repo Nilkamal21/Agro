@@ -16,7 +16,7 @@ function Home() {
       key={i18n.language}
     >
       <Link to="/dashboard" className="skip-btn">
-        {t("skipToDashboard")}
+        {t("Skip To Dashboard")}
       </Link>
 
       <div className="home-content">
@@ -30,7 +30,7 @@ function Home() {
         </p>
 
         <Link to="/language" className="get-started-btn">
-          {t("getStarted")}
+          {t("Get Started")}
         </Link>
       </div>
     </div>
