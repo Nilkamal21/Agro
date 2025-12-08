@@ -18,23 +18,27 @@
 .login-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 0;
   margin: auto;
-  padding-left: 60px;
 }
 
 .login-logo img {
   width: 200px;
   height: 200px;
-  margin-top: 13px;
+  margin: 0;
+  padding: 0;
+  display: block;
+  object-fit: contain;
 }
 
 .login-logo h1 {
   font-size: 2.4rem;
   font-weight: bold;
-  margin-left: -70px;
-  margin-right: 78px;
   color: #1b5e20;
+  margin: 0;
+  margin-left: -20px;
+  line-height: 1.2;
 }
 
 .login-badge {
@@ -49,11 +53,11 @@
 /* ============ HERO SECTION ============ */
 .login-hero {
   position: relative;
-  width: 59%;
+  width: calc(100% - 30px);
   height: 180px;
   overflow: hidden;
   border-radius: 20px;
-  margin: 10px auto;
+  margin: 10px 15px;
 }
 
 .login-hero img {
@@ -222,10 +226,66 @@
   font-weight: 600;
 }
 
+/* ============ ERROR MODAL ============ */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.error-modal {
+  background: white;
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 400px;
+  width: 90%;
+}
+
+.error-modal h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.error-modal p {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.modal-ok-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.modal-ok-btn:hover {
+  background: #0056b3;
+}
+
 /* ============ RESPONSIVE ============ */
 @media (min-width: 768px) {
   .login-hero {
     height: 200px;
+    width: 55%;
+    margin: 20px auto;
   }
 
   .login-card {

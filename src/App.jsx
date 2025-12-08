@@ -28,6 +28,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import FieldOfficerDashboard from "./pages/FieldOfficerDashboard";
 import ImageScanner from "./pages/ImageScanner";
 import CombinedResult from "./pages/CombinedResult";
+import LanguageProfile from "./pages/LanguageProfile";
 
 function App() {
   return (
@@ -51,6 +52,7 @@ function App() {
             <Route path="/about" element={<AboutUs />} />
             <Route path="/weather" element={<Forecast />} />
             <Route path="/mandi" element={<MandiPrice />} />
+            <Route path="/language-profile" element={<LanguageProfile />} />
             <Route
               path="/get-started"
               element={<div>Get Started page pending...</div>}

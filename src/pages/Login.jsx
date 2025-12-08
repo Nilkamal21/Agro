@@ -9,9 +9,15 @@ import { useAuth } from "../context/AuthContext";
 import logo from "../assets/leaflogo.png";
 import heroImg from "../assets/login_crop.jpg";
 
-const loginTexts = {
-  en: {
+function Login() {
+  const navigate = useNavigate();
+  const { languageData } = useLanguage() || {}; // safe destructuring
+  const { login, setPersistenceForRemember } = useAuth();
+
+  // Default fallback values
+  const defaultText = {
     appName: "Agro Suvidha",
+    step2: "Step 2",
     welcome: "Namaste!",
     subtitle: "Please login to continue",
     loginTitle: "Login",
@@ -24,92 +30,13 @@ const loginTexts = {
     login: "Login",
     noAccount: "Don't have an account?",
     signUp: "Sign Up",
-    loadingText: "Signing in...",
     errors: {
       fillAll: "Please fill all fields",
       invalidPhone: "Phone login is not implemented. Please use Email.",
     },
-    genericError: "Failed to sign in.",
-    userNotFound: "No user found with this email.",
-    wrongPassword: "Incorrect password.",
-  },
-  hi: {
-    appName: "एग्रो सुविधा",
-    welcome: "नमस्ते किसान!",
-    subtitle: "जारी रखने के लिए लॉगिन करें",
-    loginTitle: "लॉगिन",
-    email: "ईमेल",
-    phone: "फ़ोन",
-    password: "पासवर्ड",
-    enterPassword: "अपना पासवर्ड दर्ज करें",
-    rememberMe: "मुझे याद रखें",
-    forgotPassword: "पासवर्ड भूल गए?",
-    login: "लॉगिन",
-    noAccount: "कोई खाता नहीं है?",
-    signUp: "साइन अप करें",
-    loadingText: "लॉगिन हो रहा है...",
-    errors: {
-      fillAll: "कृपया सभी जानकारी भरें",
-      invalidPhone: "फ़ोन लॉगिन अभी उपलब्ध नहीं है, कृपया ईमेल का उपयोग करें।",
-    },
-    genericError: "लॉगिन नहीं हो पाया।",
-    userNotFound: "इस ईमेल से कोई उपयोगकर्ता नहीं मिला।",
-    wrongPassword: "गलत पासवर्ड।",
-  },
-  bn: {
-    appName: "এগ্রো সুবিধা",
-    welcome: "নমস্কার কৃষক!",
-    subtitle: "চালিয়ে যেতে লগইন করুন",
-    loginTitle: "লগইন",
-    email: "ইমেল",
-    phone: "ফোন",
-    password: "পাসওয়ার্ড",
-    enterPassword: "আপনার পাসওয়ার্ড লিখুন",
-    rememberMe: "আমাকে মনে রাখুন",
-    forgotPassword: "পাসওয়ার্ড ভুলে গেছেন?",
-    login: "লগইন",
-    noAccount: "অ্যাকাউন্ট নেই?",
-    signUp: "সাইন আপ করুন",
-    loadingText: "লগইন হচ্ছে...",
-    errors: {
-      fillAll: "দয়া করে সব ঘর পূরণ করুন",
-      invalidPhone: "ফোন লগইন এখনও নেই, দয়া করে ইমেল ব্যবহার করুন।",
-    },
-    genericError: "লগইন করা যায়নি।",
-    userNotFound: "এই ইমেল দিয়ে কোনো ব্যবহারকারী পাওয়া যায়নি।",
-    wrongPassword: "ভুল পাসওয়ার্ড।",
-  },
-  pa: {
-    appName: "ਐਗਰੋ ਸੁਵਿਧਾ",
-    welcome: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਕਿਸਾਨ!",
-    subtitle: "ਅੱਗੇ ਵੱਧਣ ਲਈ ਲਾਗਿਨ ਕਰੋ",
-    loginTitle: "ਲਾਗਿਨ",
-    email: "ਈਮੇਲ",
-    phone: "ਫੋਨ",
-    password: "ਪਾਸਵਰਡ",
-    enterPassword: "ਆਪਣਾ ਪਾਸਵਰਡ ਦਾਖਲ ਕਰੋ",
-    rememberMe: "ਮੈਨੂੰ ਯਾਦ ਰੱਖੋ",
-    forgotPassword: "ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?",
-    login: "ਲਾਗਿਨ",
-    noAccount: "ਖਾਤਾ ਨਹੀਂ ਹੈ?",
-    signUp: "ਸਾਇਨ ਅੱਪ ਕਰੋ",
-    loadingText: "ਲਾਗਿਨ ਹੋ ਰਿਹਾ ਹੈ...",
-    errors: {
-      fillAll: "ਕਿਰਪਾ ਕਰਕੇ ਸਾਰੇ ਖੇਤਰ ਭਰੋ",
-      invalidPhone: "ਫੋਨ ਲਾਗਿਨ ਅਜੇ ਨਹੀਂ, ਕਿਰਪਾ ਕਰਕੇ ਈਮੇਲ ਵਰਤੋ।",
-    },
-    genericError: "ਲਾਗਿਨ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
-    userNotFound: "ਇਸ ਈਮੇਲ ਨਾਲ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਹੀਂ ਮਿਲਿਆ।",
-    wrongPassword: "ਗਲਤ ਪਾਸਵਰਡ।",
-  },
-};
+  };
 
-function Login() {
-  const navigate = useNavigate();
-  const { language } = useLanguage();
-  const { login, setPersistenceForRemember } = useAuth();
-
-  const text = loginTexts[language] || loginTexts.en;
+  const text = { ...defaultText, ...languageData };
 
   const [isEmail, setIsEmail] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
@@ -122,6 +49,7 @@ function Login() {
   const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showErrorModal, setShowErrorModal] = useState(false);
 
   const handleInput = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -130,33 +58,44 @@ function Login() {
     if (e) e.preventDefault();
     setError("");
 
+    // Basic validation
     if (!form.emailOrPhone || !form.password) {
       setError(text.errors.fillAll);
       return;
     }
 
     if (!isEmail) {
+      // Phone sign-in requires a different flow (recaptcha + verification)
       setError(text.errors.invalidPhone);
       return;
     }
 
     setLoading(true);
     try {
+      // set persistence (local vs session) BEFORE login
       try {
         await setPersistenceForRemember(remember);
       } catch (persistErr) {
+        // non-fatal: log but continue to attempt login
         console.warn("Could not set persistence:", persistErr);
       }
 
+      // perform email/password login
       await login(form.emailOrPhone, form.password);
+
+      // on success navigate to dashboard
       navigate("/dashboard");
     } catch (err) {
       console.error("Login error:", err);
-      let message = text.genericError;
-      if (err?.code === "auth/user-not-found") message = text.userNotFound;
-      else if (err?.code === "auth/wrong-password") message = text.wrongPassword;
+      // Friendly error messages for common Firebase errors
+      let message = "Failed to sign in.";
+      if (err?.code === "auth/invalid-email") message = "Invalid Email-ID";
+      else if (err?.code === "auth/user-not-found") message = "No user found with this email.";
+      else if (err?.code === "auth/wrong-password") message = "Incorrect password.";
+      else if (err?.code === "auth/invalid-credential") message = "Invalid Email-ID";
       else if (err?.message) message = err.message;
       setError(message);
+      setShowErrorModal(true);
     } finally {
       setLoading(false);
     }
@@ -170,6 +109,7 @@ function Login() {
           <img src={logo} alt="logo" />
           <h1>{text.appName}</h1>
         </div>
+        {/*<div className="login-badge">{text.step2}</div>*/}
       </div>
 
       {/* HERO SECTION */}
@@ -187,7 +127,22 @@ function Login() {
       <form className="login-card" onSubmit={handleLogin}>
         <h3>{text.loginTitle}</h3>
 
-        {error && <div className="login-error">{error}</div>}
+        {/* ERROR MODAL POPUP */}
+        {showErrorModal && (
+          <div className="modal-overlay">
+            <div className="error-modal">
+              <h2>Invalid Email</h2>
+              <p>This email address is not available. Choose a different address.</p>
+              <button
+                type="button"
+                className="modal-ok-btn"
+                onClick={() => setShowErrorModal(false)}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* TOGGLE EMAIL / PHONE */}
         <div className="login-toggle-buttons">
@@ -199,7 +154,7 @@ function Login() {
             {text.email}
           </button>
 
-        <button
+          <button
             type="button"
             className={!isEmail ? "active" : ""}
             onClick={() => setIsEmail(false)}
@@ -264,7 +219,7 @@ function Login() {
 
         {/* LOGIN BUTTON */}
         <button className="login-btn" disabled={loading} type="submit">
-          {loading ? text.loadingText : text.login}
+          {loading ? "Signing in..." : text.login}
         </button>
 
         {/* SIGNUP */}
